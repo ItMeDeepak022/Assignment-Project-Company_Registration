@@ -16,6 +16,6 @@ companyRoute.get('/get-profile', authMiddleware, getCompanyProfile);
 
 companyRoute.put('/update-profile/:companyId', authMiddleware, updateCompany);
 
-companyRoute.post('/verify', authMiddleware,verifyCompany);
+companyRoute.post("/verify/:companyId", authMiddleware,verifyCompany);
 
 module.exports = { companyRoute };

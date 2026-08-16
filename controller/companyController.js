@@ -132,9 +132,9 @@ const getCompanyProfile = async (req, res) => {
   }
 };
 
-
 const updateCompany = async (req, res) => {
   try {
+    const { companyId } = req.params;
     const { companyName, phone, address, password, confirmPassword } = req.body;
 
     const company = await companyModel.findOne({
@@ -217,11 +217,10 @@ const updateCompany = async (req, res) => {
 
 const verifyCompany = async (req, res) => {
   try {
-    let { id } = req.user;
-    // Find logged-in user's company
-    const company = await companyModel.findOne({
-      userId: id,
-    });
+    const { companyId } = req.params;
+
+    // Find selected company
+    const company = await companyModel.findById(companyId);
 
     if (!company) {
       return res.status(404).send({
@@ -238,7 +237,7 @@ const verifyCompany = async (req, res) => {
       });
     }
 
-    // Call verification service
+    // Verification service
     const result = await verifyCompanyService(company);
 
     // Update verification information
@@ -258,12 +257,15 @@ const verifyCompany = async (req, res) => {
       },
     });
   } catch (error) {
+    console.log('Verification Error:', error);
+
     return res.status(500).send({
       status: false,
       message: error.message,
     });
   }
 };
+
 
 module.exports = {
   createCompany,
