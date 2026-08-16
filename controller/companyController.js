@@ -107,7 +107,7 @@ const getCompanyProfile = async (req, res) => {
     let { id } = req.user;
 
     const company = await companyModel
-      .findOne({
+      .find({
         userId: id,
       })
       .populate('userId', 'name email');
