@@ -132,11 +132,13 @@ const getCompanyProfile = async (req, res) => {
   }
 };
 
+
 const updateCompany = async (req, res) => {
   try {
     const { companyName, phone, address, password, confirmPassword } = req.body;
 
     const company = await companyModel.findOne({
+      _id: companyId,
       userId: req.user.id,
     });
 
