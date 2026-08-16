@@ -17,8 +17,6 @@ const createCompany = async (req, res) => {
 
     const { id } = req.user;
 
-     
-
     // Required fields
     if (
       !companyName ||
@@ -49,15 +47,6 @@ const createCompany = async (req, res) => {
       return res.status(400).send({
         status: false,
         message: 'Password must be at least 6 characters',
-      });
-    }
-
-     
-
-    if (companyExists) {
-      return res.status(409).send({
-        status: false,
-        message: 'Company profile already exists',
       });
     }
 
@@ -100,8 +89,6 @@ const createCompany = async (req, res) => {
       password: hashedPassword,
     });
 
-    
-
     return res.status(201).send({
       status: true,
       message: 'Company profile created successfully',
@@ -119,10 +106,11 @@ const getCompanyProfile = async (req, res) => {
   try {
     let { id } = req.user;
 
-    const company = await companyModel.findOne({
-      userId: id,
-    }).populate('userId','name email');
-
+    const company = await companyModel
+      .findOne({
+        userId: id,
+      })
+      .populate('userId', 'name email');
 
     if (!company) {
       return res.status(404).send({
