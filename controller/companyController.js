@@ -52,10 +52,7 @@ const createCompany = async (req, res) => {
       });
     }
 
-    // Check company already created by this user
-    const companyExists = await companyModel.findOne({
-      userId: id,
-    });
+     
 
     if (companyExists) {
       return res.status(409).send({
