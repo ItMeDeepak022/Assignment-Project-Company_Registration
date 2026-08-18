@@ -1,8 +1,6 @@
 let jwt = require('jsonwebtoken');
-const bcrypt = require("bcrypt");
+const bcrypt = require('bcrypt');
 const { userModel } = require('../model/authModel');
-
-
 
 let createData = async (req, res) => {
   try {
@@ -11,14 +9,14 @@ let createData = async (req, res) => {
     if (!name || !email || !password) {
       return res.send({
         status: false,
-        message: "Name, email and password are required",
+        message: 'Name, email and password are required',
       });
     }
 
     if (password.length < 6) {
       return res.send({
         status: false,
-        message: "Password must be at least 6 characters long",
+        message: 'Password must be at least 6 characters long',
       });
     }
 
@@ -28,7 +26,7 @@ let createData = async (req, res) => {
     if (existingAdmin) {
       return res.send({
         status: false,
-        message: "Email already exists",
+        message: 'Email already exists',
       });
     }
 
@@ -43,8 +41,8 @@ let createData = async (req, res) => {
 
     res.send({
       status: true,
-      message: "Registration successful",
-      data
+      message: 'Registration successful',
+      data,
     });
   } catch (error) {
     res.send({
@@ -54,7 +52,6 @@ let createData = async (req, res) => {
   }
 };
 
-
 let loginData = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -62,7 +59,7 @@ let loginData = async (req, res) => {
     if (!email || !password) {
       return res.send({
         status: false,
-        message: "Email and password required",
+        message: 'Email and password required',
       });
     }
 
@@ -72,7 +69,7 @@ let loginData = async (req, res) => {
     if (!admin) {
       return res.send({
         status: false,
-        message: "Email does not exist",
+        message: 'Email does not exist',
       });
     }
 
@@ -82,7 +79,7 @@ let loginData = async (req, res) => {
     if (!isMatch) {
       return res.send({
         status: false,
-        message: "Invalid password",
+        message: 'Invalid password',
       });
     }
 
@@ -92,15 +89,15 @@ let loginData = async (req, res) => {
         id: admin._id,
         email: admin.email,
       },
-       process.env.SECRET_KEY,
+      process.env.SECRET_KEY,
       {
-        expiresIn: "7d",
+        expiresIn: '7d',
       }
     );
 
     res.send({
       status: true,
-      message: "Login successful",
+      message: 'Login successful',
       token: token,
     });
   } catch (error) {
@@ -111,12 +108,20 @@ let loginData = async (req, res) => {
   }
 };
 
+let getData = async (req, res) => {
+  let { id } = req.user;
+  let data = await userModel.find({_id:id}).select('name email');
+
+  res.send({
+    status: true,
+    data,
+  });
+};
+
 let securityToken = async (req, res) => {
-
-    res.send({
-        status: true,
-        message: "token varified successfull",
-    });
-
-}
-module.exports = { createData, loginData , securityToken};
+  res.send({
+    status: true,
+    message: 'token varified successfull',
+  });
+};
+module.exports = { createData, loginData, securityToken ,getData};
